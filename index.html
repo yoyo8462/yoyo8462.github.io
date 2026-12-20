@@ -63,6 +63,23 @@
   .card p { margin: 0; font-size: 14.5px; color: var(--muted); line-height: 1.7; }
   .card code { font-family: Menlo, monospace; font-size: 12.5px; color: var(--muted); }
 
+  .grid.g3 { grid-template-columns: repeat(3, 1fr); }
+  .card.feature { grid-column: 1 / -1; display: grid; grid-template-columns: 44% 1fr; padding: 0; overflow: hidden; }
+  .feature .thumb { position: relative; aspect-ratio: 16 / 10; background: var(--navy); }
+  .feature .thumb img { width: 100%; height: 100%; object-fit: cover; object-position: 30% 20%; display: block; }
+  .feature .play {
+    position: absolute; left: 50%; top: 50%; width: 58px; height: 58px; margin: -29px 0 0 -29px;
+    border-radius: 50%; background: rgba(11,37,89,.72); border: 2px solid var(--gold);
+  }
+  .feature .play::after {
+    content: ""; position: absolute; left: 22px; top: 17px;
+    border-left: 18px solid #fff; border-top: 11px solid transparent; border-bottom: 11px solid transparent;
+  }
+  .feature .body { padding: 22px 24px; display: flex; flex-direction: column; justify-content: center; }
+  .feature h3 { font-size: 19px; }
+  .feature .views { margin-top: 12px; font-size: 14px; color: var(--navy); font-weight: 600; }
+  .feature .views b { font-size: 22px; color: var(--gold); margin-right: 4px; font-variant-numeric: tabular-nums; }
+
   .ai { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 20px 22px; margin-bottom: 14px; }
   .ai p { margin: 0 0 10px; }
   .ai ul { margin: 0; padding-left: 1.2em; }
@@ -94,7 +111,9 @@
     .hero p { text-align: left; }
     .links { justify-content: center; }
     .stats { grid-template-columns: repeat(2, 1fr); }
-    .grid, .two { grid-template-columns: 1fr; }
+    .grid, .grid.g3, .two { grid-template-columns: 1fr; }
+    .card.feature { grid-template-columns: 1fr; }
+    .feature .body { padding: 16px 20px 18px; }
   }
 </style>
 </head>
@@ -140,11 +159,15 @@
 
   <section>
     <h2>媒體與出版</h2>
-    <div class="grid">
-      <a class="card" href="https://www.youtube.com/watch?v=4ufDgbQ86xs" target="_blank" rel="noopener">
-        <div class="k">YouTube・2026/05</div>
-        <h3>國泰世華《請支援理財》Ep23 來賓</h3>
-        <p>以稅務專家身分上節目，談 2026 報稅、房地合一、投資商品課稅與預留稅源。觀看逾 100 萬次。</p>
+    <div class="grid g3">
+      <a class="card feature" href="https://www.youtube.com/watch?v=4ufDgbQ86xs" target="_blank" rel="noopener">
+        <div class="thumb"><img src="img/ep23.jpg" alt="《請支援理財》Ep23 節目畫面" loading="lazy"><span class="play" aria-hidden="true"></span></div>
+        <div class="body">
+          <div class="k">YouTube・2026/05</div>
+          <h3>國泰世華《請支援理財》Ep23 來賓</h3>
+          <p>以稅務專家身分上節目，談 2026 報稅、房地合一、投資商品課稅與預留稅源。</p>
+          <div class="views"><b>100 萬+</b>次觀看</div>
+        </div>
       </a>
       <a class="card" href="https://www.businesstoday.com.tw/article/category/183017/post/202604270022/" target="_blank" rel="noopener">
         <div class="k">今周刊・2026/04</div>
